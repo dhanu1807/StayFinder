@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stayfainder</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f5f5;
+}
+
+header {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: white;
+    width: 280px;
+    margin: 10px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 10px;
+}
+
+.card p {
+    margin: 10px;
+}
+
+.btn {
+    display: block;
+    text-align: center;
+    background: orange;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.top-btn {
+    text-align: center;
+    margin: 15px;
+}
+
+.top-btn a {
+    background: green;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏠 Stayfainder</h1>
+<p>Find Rooms Near You</p>
+</header>
+
+<div class="top-btn">
+<a href=https://forms.gle/TzguG6rEzZfYeSq7A>+ Add Your Room</a>
+</div>
+
+<div class="container">
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>1BHK Room</h3>
+<p>₹5000 - Nagpur</p>
+<a class="btn" href="https://wa.me/919876543210">Contact on WhatsApp</a>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300">
+<h3>PG Room</h3>
+<p>₹3000 - Nagpur</p>
+<a class="btn" href="https://wa.me/919123456780">Contact on WhatsApp</a>
+</div>
+
+</div>
+
+</body>
+<script>
+const sheetURL = " https://docs.google.com/spreadsheets/d/1qiVESUgpwCSqnACrwjiRIpY_D51cZR55pi0j57MTcms//gviz/tq?tqx=out:csv";
+
+fetch(sheetURL)
+  .then(res => res.text())
+  .then(data => {
+    const rows = data.split("\n").slice(1);
+    let html = "";
+
+    rows.forEach(row => {
+      const cols = row.split(",");
+      if(cols.length >= 5){
+        html += `
+        <div class="card">
+          <img src="${cols[4]}">
+          <h3>${cols[0]}</h3>
+          <p>₹${cols[1]} - ${cols[2]}</p>
+          <a class="btn" href="https://wa.me/91${cols[3]}">Contact</a>
+        </div>`;
+      }
+    });
+
+    document.querySelector(".container").innerHTML = html;
+  });
+</script>
